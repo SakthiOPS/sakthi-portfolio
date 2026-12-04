@@ -160,8 +160,14 @@
         X.f.forEach(r => { F[r.slot_key] = { name: r.file_name, type: r.mime_type, url: pub(r.path) } });
         if (X.p) F.photo = { name: 'photo', type: 'image/jpeg', url: pub(X.p.path) };
         if (X.s) { D.siteTitle = X.s.site_title; if (!localStorage.getItem('sk_d')) D.theme = X.s.theme }
-        if (X.it.length) {                                // projects / certificates / internship / experience / graphics from Supabase
-          const by = k => X.it.filter(r => r.kind === k);
+        // Always take Graphic Design from Supabase, including when the admin has deleted every item.
+        // This prevents the local demo placeholders in DEF from reappearing on the public website.
+        const by = k => X.it.filter(r => r.kind === k);
+        D.designs = by('graphic').map(r => {
+          if (r.image_path) F['g' + r.id] = { name: (r.title || 'design') + '.jpg', type: 'image/jpeg', url: pub(r.image_path) };
+          return { id: r.id, t: r.title, d: r.description || '' };
+        });
+        if (X.it.length) {                                // projects / certificates / internship / experience from Supabase
           D.projects = by('project').map(r => {
             if (r.image_path) F['pr' + r.id] = { name: 'img', type: 'image/jpeg', url: pub(r.image_path) };
             return { id: r.id, t: r.title, s: r.subtitle || '', d: r.description || '', u: r.url || '#', tech: r.tags || [] };
@@ -169,12 +175,6 @@
           D.certs = by('certificate').map(r => {
             if (r.file_path) F['c' + r.id] = { name: r.file_name || 'certificate', type: r.file_mime || 'application/pdf', url: pub(r.file_path) };
             return { id: r.id, t: r.title };
-          });
-          /* ---- NEW: Graphic Design from admin panel ---- */
-          const gr = by('graphic');
-          if (gr.length) D.designs = gr.map(r => {
-            if (r.image_path) F['g' + r.id] = { name: (r.title || 'design') + '.jpg', type: 'image/jpeg', url: pub(r.image_path) };
-            return { id: r.id, t: r.title, d: r.description || '' };
           });
           D.practical = by('experience').map(r => r.title);
           const i = by('internship')[0];
