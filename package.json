@@ -1,0 +1,1 @@
+{ "name": "sakthi-portfolio", "version": "1.0.0", "private": true, "description": "Portfolio with Supabase admin dashboard", "scripts": { "build": "node scripts/build.js" }, "engines": { "node": ">=18" } }
