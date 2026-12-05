@@ -1313,3 +1313,155 @@ footer a {
    opacity: 0;
    transform: translateY(10px)
 }
+
+/* ===== ANIMATED NAVBAR ===== */
+#hd {
+   transition: transform .45s cubic-bezier(.2, .8, .2, 1), padding .3s, background .3s, box-shadow .3s;
+   animation: hdin .9s cubic-bezier(.2, .8, .2, 1) backwards
+}
+
+@keyframes hdin {
+   from {
+      transform: translateY(-100%);
+      opacity: 0
+   }
+}
+
+#hd.sc {
+   padding-top: 8px;
+   padding-bottom: 8px;
+   background: color-mix(in srgb, var(--bg) 88%, transparent);
+   box-shadow: 0 14px 40px -22px #000
+}
+
+#hd.hide {
+   transform: translateY(-100%)
+}
+
+#sp {
+   position: absolute;
+   left: 0;
+   bottom: -1px;
+   width: 100%;
+   height: 2px;
+   transform-origin: left;
+   transform: scaleX(var(--p, 0));
+   background: linear-gradient(90deg, var(--tx), var(--ac));
+   box-shadow: 0 0 12px var(--ac);
+   pointer-events: none
+}
+
+/* logo */
+.logo {
+   transition: transform .3s, text-shadow .3s, filter .3s
+}
+
+.logo:hover {
+   transform: scale(1.07) rotate(-2deg);
+   text-shadow: 0 0 20px color-mix(in srgb, var(--ac) 60%, transparent);
+   filter: drop-shadow(0 0 10px color-mix(in srgb, var(--ac) 45%, transparent))
+}
+
+.logo i {
+   display: inline-block;
+   animation: dotb 2.4s ease-in-out infinite
+}
+
+@keyframes dotb {
+   50% {
+      transform: translateY(-4px)
+   }
+}
+
+/* links + sliding glow pill */
+#nv a {
+   position: relative;
+   z-index: 1
+}
+
+#nv a:hover {
+   transform: translateY(-2px)
+}
+
+#ind {
+   position: absolute;
+   top: 50%;
+   left: 0;
+   height: 34px;
+   width: var(--w, 0);
+   border-radius: 99px;
+   z-index: 0;
+   pointer-events: none;
+   opacity: 0;
+   background: var(--ac);
+   box-shadow: 0 0 22px color-mix(in srgb, var(--ac) 55%, transparent);
+   transform: translate(var(--x, 0), -50%);
+   transition: transform .55s cubic-bezier(.34, 1.4, .64, 1), width .55s cubic-bezier(.34, 1.4, .64, 1), opacity .3s
+}
+
+#nv.fx a.on {
+   background: transparent
+}
+
+@media(min-width:901px) {
+   #nv {
+      position: relative;
+      align-items: center
+   }
+}
+
+/* theme + menu buttons */
+#th,
+#mb {
+   transition: transform .3s, border-color .2s, box-shadow .3s, color .2s
+}
+
+#th:hover,
+#mb:hover {
+   box-shadow: 0 0 18px color-mix(in srgb, var(--ac) 45%, transparent)
+}
+
+#th.spin {
+   animation: tspin .6s cubic-bezier(.34, 1.4, .64, 1)
+}
+
+@keyframes tspin {
+   to {
+      transform: rotate(360deg)
+   }
+}
+
+#mb.x {
+   transform: rotate(90deg);
+   border-color: var(--ac);
+   color: var(--ac)
+}
+
+/* mobile menu: glass panel + staggered links */
+@media(max-width:900px) {
+   #ind {
+      display: none
+   }
+
+   #nv.fx a.on {
+      background: var(--ac)
+   }
+
+   #nv {
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px)
+   }
+
+   #nv.open a {
+      animation: ni .45s cubic-bezier(.2, .8, .2, 1) backwards;
+      animation-delay: calc(var(--i, 0)*45ms)
+   }
+
+   @keyframes ni {
+      from {
+         opacity: 0;
+         transform: translateX(-22px)
+      }
+   }
+}

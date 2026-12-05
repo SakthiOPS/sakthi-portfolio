@@ -95,6 +95,48 @@
     })();
   </script>
   <script>
+    /* ===== ANIMATED NAVBAR: scroll progress, hide/show, sliding pill, menu effects (initNav is called from wire()) ===== */
+    (function () {
+      let lastY = 0, tick = false, bound = false;
+      function onScroll() {
+        if (tick) return; tick = true;
+        requestAnimationFrame(() => {
+          tick = false;
+          const hd = document.getElementById('hd'), sp = document.getElementById('sp'), nv = document.getElementById('nv'); if (!hd) return;
+          const y = scrollY, max = document.documentElement.scrollHeight - innerHeight;
+          hd.classList.toggle('sc', y > 20);
+          if (sp) sp.style.setProperty('--p', max > 0 ? Math.min(y / max, 1) : 0);
+          const open = nv && nv.classList.contains('open');
+          if (y > lastY + 6 && y > 320 && !open) hd.classList.add('hide');
+          else if (y < lastY - 6 || y < 320) hd.classList.remove('hide');
+          lastY = y;
+        });
+      }
+      window.initNav = function () {
+        const hd = document.getElementById('hd'), nv = document.getElementById('nv'), mb = document.getElementById('mb'), th = document.getElementById('th');
+        if (!hd || !nv) return;
+        if (!document.getElementById('sp')) { const s = document.createElement('i'); s.id = 'sp'; hd.append(s); }
+        const ind = document.createElement('i'); ind.id = 'ind'; nv.prepend(ind); nv.classList.add('fx');
+        const links = [...nv.querySelectorAll('a')]; links.forEach((a, i) => a.style.setProperty('--i', i));
+        const move = () => {
+          const a = nv.querySelector('a.on');
+          if (!a) { ind.style.opacity = 0; return; }
+          ind.style.opacity = 1; ind.style.setProperty('--x', a.offsetLeft + 'px'); ind.style.setProperty('--w', a.offsetWidth + 'px');
+        };
+        window.__navMove = move;
+        new MutationObserver(move).observe(nv, { attributes: true, attributeFilter: ['class'], subtree: true });
+        document.fonts && document.fonts.ready.then(move); move();
+        if (mb) {
+          const sync = () => requestAnimationFrame(() => { const o = nv.classList.contains('open'); mb.textContent = o ? '✕' : '☰'; mb.classList.toggle('x', o); });
+          mb.addEventListener('click', sync); links.forEach(a => a.addEventListener('click', sync));
+        }
+        if (th) th.addEventListener('click', () => { th.classList.remove('spin'); void th.offsetWidth; th.classList.add('spin'); });
+        if (!bound) { bound = true; addEventListener('scroll', onScroll, { passive: true }); addEventListener('resize', () => window.__navMove && __navMove()); }
+        onScroll();
+      };
+    })();
+  </script>
+  <script>
     /* ===== ORIGINAL PORTFOLIO (design, content, 9 projects, animations preserved) ===== */
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -193,6 +235,7 @@
       const roles = D.title.split('|').map(s => s.trim()).concat(['Responsive Web Developer']); let ri = 0, ci = 0, dir = 1; const ty = $('#ty');
       clearInterval(wire.t); wire.t = setInterval(() => { const r = roles[ri % roles.length]; ci += dir; ty.textContent = r.slice(0, ci); if (ci >= r.length + 8) dir = -1; if (ci <= 0) { dir = 1; ri++ } }, 90);
       window.initHero && initHero();
+      window.initNav && initNav();
     }
     (async () => { await loadFiles(); site() })();
   </script>
