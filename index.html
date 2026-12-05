@@ -21,6 +21,80 @@
   </div>
   <div id="toast" role="status"></div>
   <script>
+    /* ===== FUTURISTIC HERO: typing + spotlight + particles (initHero is called from wire()) ===== */
+    (function () {
+      let stop = null;
+      window.initHero = function () {
+        if (stop) stop();
+        const hero = document.getElementById('home'); if (!hero) return;
+        const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+        const A = 'Building the ', B = 'Digital Future';
+        const t1 = hero.querySelector('#t1'), t2 = hero.querySelector('#t2');
+        let tm = 0, raf = 0;
+
+        /* typing */
+        if (t1 && t2) {
+          if (reduce) { t1.textContent = A; t2.textContent = B; hero.classList.remove('typing'); }
+          else {
+            hero.classList.add('typing'); let i = 0, j = 0;
+            const step = () => {
+              if (i < A.length) { t1.textContent += A[i++]; tm = setTimeout(step, 70); }
+              else if (j < B.length) { t2.textContent += B[j++]; tm = setTimeout(step, 85); }
+              else hero.classList.remove('typing');
+            };
+            tm = setTimeout(step, 600);
+          }
+        } else hero.classList.remove('typing');
+
+        /* glass spotlight follows the mouse */
+        const gl = hero.querySelector('.gl');
+        const spot = e => { const r = gl.getBoundingClientRect(); gl.style.setProperty('--mx', (e.clientX - r.left) + 'px'); gl.style.setProperty('--my', (e.clientY - r.top) + 'px'); };
+        if (gl) gl.addEventListener('pointermove', spot);
+
+        /* particle network */
+        const cv = hero.querySelector('#hfx'), ctx = cv && cv.getContext('2d');
+        let W = 0, H = 0, pts = [], mx = -999, my = -999, visible = true;
+        const size = () => {
+          const d = Math.min(devicePixelRatio || 1, 2);
+          W = hero.clientWidth; H = hero.clientHeight; cv.width = W * d; cv.height = H * d; ctx.setTransform(d, 0, 0, d, 0, 0);
+          const n = Math.min(80, Math.round(W * H / 16000));
+          pts = Array.from({ length: n }, () => ({ x: Math.random() * W, y: Math.random() * H, vx: (Math.random() - .5) * .35, vy: (Math.random() - .5) * .35, r: Math.random() * 1.5 + .6 }));
+        };
+        const move = e => { const r = hero.getBoundingClientRect(); mx = e.clientX - r.left; my = e.clientY - r.top; };
+        const draw = () => {
+          ctx.clearRect(0, 0, W, H);
+          const dark = document.documentElement.dataset.theme !== 'light';
+          const dot = dark ? 'rgba(255,214,10,.9)' : 'rgba(229,106,0,.8)', ln = dark ? '255,122,0' : '229,106,0';
+          for (let i = 0; i < pts.length; i++) {
+            const p = pts[i];
+            if (!reduce) { p.x += p.vx; p.y += p.vy; }
+            if (p.x < 0 || p.x > W) p.vx *= -1;
+            if (p.y < 0 || p.y > H) p.vy *= -1;
+            if (Math.hypot(p.x - mx, p.y - my) < 140) { p.x += (p.x - mx) * .012; p.y += (p.y - my) * .012; }
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fillStyle = dot; ctx.fill();
+            for (let k = i + 1; k < pts.length; k++) {
+              const q = pts[k], d = Math.hypot(p.x - q.x, p.y - q.y);
+              if (d < 120) { ctx.strokeStyle = 'rgba(' + ln + ',' + ((1 - d / 120) * .35).toFixed(3) + ')'; ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(q.x, q.y); ctx.stroke(); }
+            }
+          }
+        };
+        const loop = () => { if (visible && !document.hidden) draw(); raf = requestAnimationFrame(loop); };
+        let ro, io;
+        if (cv && ctx) {
+          size(); hero.addEventListener('pointermove', move);
+          ro = new ResizeObserver(size); ro.observe(hero);
+          io = new IntersectionObserver(es => { visible = es[0].isIntersecting; }); io.observe(hero);
+          if (reduce) draw(); else loop();
+        }
+
+        stop = () => {
+          clearTimeout(tm); cancelAnimationFrame(raf); ro && ro.disconnect(); io && io.disconnect();
+          hero.removeEventListener('pointermove', move); gl && gl.removeEventListener('pointermove', spot);
+        };
+      };
+    })();
+  </script>
+  <script>
     /* ===== ORIGINAL PORTFOLIO (design, content, 9 projects, animations preserved) ===== */
     const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
     const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -77,9 +151,10 @@
       $('#app').innerHTML = `
 <header id="hd"><a class="logo" href="#home">${esc(D.logo)}<i>.</i></a><nav id="nv">${nav.map(([l, i]) => `<a href="#${i}">${esc(l)}</a>`).join('')}</nav><button id="th" aria-label="Toggle light or dark mode">◐</button><button id="mb" aria-label="Menu">☰</button></header>
 <main>
-<section id="home" class="hero"><div class="blob"></div><div class="w">
-<div class="rv"><span class="hi"><b>01</b> · Hello, I'm</span><h1>Turning Ideas into <em>Digital Solutions</em></h1>
-<div class="role">${esc(D.name)} — <b id="ty"></b></div><p class="l">${esc(D.intro)}</p>
+<section id="home" class="hero typing"><div class="blob"></div><div class="hgrid"></div><canvas id="hfx" aria-hidden="true"></canvas><div class="w">
+<div class="rv gl"><span class="hi"><b>01</b> · Hello, I'm</span><h1 aria-label="Building the Digital Future"><span class="ghost" aria-hidden="true">Building the <em>Digital Future</em></span><span class="live" aria-hidden="true"><span id="t1"></span><em id="t2"></em><i class="caret"></i></span></h1>
+<div class="role">${esc(D.name)} — <b id="ty"></b></div>
+<ul class="tagl"><li>Full-Stack Developer</li><li>AI Explorer</li><li>Future Builder</li></ul><p class="l">${esc(D.intro)}</p>
 <div class="cta"><a class="bt p" href="#projects">Explore My Projects →</a><a class="bt" href="#about">About Me</a>${F.resume ? `<a class="bt" href="${F.resume.url}" download="${esc(F.resume.name)}">Download Resume</a>` : `<button class="bt" id="rs">Download Resume</button>`}<a class="bt" href="#contact">Contact Me</a></div>
 <div class="stats"><div><b data-n="${D.projects.length}">0</b><span>Projects</span></div><div><b data-n="${D.certs.length}">0</b><span>Certifications</span></div><div><b data-n="${D.designs.length}">0</b><span>Design Spaces</span></div></div></div>
 <div class="pw rv"><div class="ph"><span>${ini}</span><img src="${F.photo ? F.photo.url : 'assets/images/profile.jpg'}" alt="${esc(D.name)}" onerror="this.remove()"></div><div class="chip a">🐍 ${esc(role1)}</div><div class="chip b">🎨 ${esc(role2 || 'Designer')}</div></div></div></section>
@@ -117,6 +192,7 @@
       $('#al').onclick = e => { e.preventDefault(); openAdmin() };
       const roles = D.title.split('|').map(s => s.trim()).concat(['Responsive Web Developer']); let ri = 0, ci = 0, dir = 1; const ty = $('#ty');
       clearInterval(wire.t); wire.t = setInterval(() => { const r = roles[ri % roles.length]; ci += dir; ty.textContent = r.slice(0, ci); if (ci >= r.length + 8) dir = -1; if (ci <= 0) { dir = 1; ri++ } }, 90);
+      window.initHero && initHero();
     }
     (async () => { await loadFiles(); site() })();
   </script>
