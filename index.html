@@ -112,6 +112,29 @@
           lastY = y;
         });
       }
+      /* fast, accurate jump to any #section (nav links, logo, buttons) */
+      let raf = 0;
+      const stopScroll = () => { cancelAnimationFrame(raf); window.__navLock = false; };
+      addEventListener('wheel', stopScroll, { passive: true });
+      addEventListener('touchstart', stopScroll, { passive: true });
+      document.addEventListener('click', e => {
+        const a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a) return;
+        const id = a.getAttribute('href').slice(1), el = id && document.getElementById(id); if (!el) return;
+        e.preventDefault();
+        document.querySelectorAll('#nv a').forEach(l => l.classList.toggle('on', l.getAttribute('href') === '#' + id));
+        const start = scrollY, y = Math.round(el.getBoundingClientRect().top + start), d = y - start;
+        history.replaceState(null, '', '#' + id);
+        stopScroll();
+        if (matchMedia('(prefers-reduced-motion: reduce)').matches || Math.abs(d) < 2) { scrollTo({ top: y, behavior: 'instant' }); return; }
+        window.__navLock = true;
+        const dur = Math.min(650, Math.max(320, Math.abs(d) / 3)); let t0 = 0;
+        const step = t => {
+          t0 = t0 || t; const p = Math.min((t - t0) / dur, 1);
+          scrollTo({ top: start + d * (1 - Math.pow(1 - p, 3)), behavior: 'instant' });
+          if (p < 1) raf = requestAnimationFrame(step); else setTimeout(() => { window.__navLock = false; }, 120);
+        };
+        raf = requestAnimationFrame(step);
+      });
       window.initNav = function () {
         const hd = document.getElementById('hd'), nv = document.getElementById('nv'), mb = document.getElementById('mb'), th = document.getElementById('th');
         if (!hd || !nv) return;
@@ -224,7 +247,7 @@
     function wire() {
       const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); $$('[data-n]', e.target).forEach(c => { const n = +c.dataset.n; let i = 0; const t = setInterval(() => { c.textContent = ++i; if (i >= n) clearInterval(t) }, 60) }) } }), { threshold: .12 });
       $$('.rv').forEach(e => io.observe(e));
-      const links = $$('#nv a'), so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)) }), { rootMargin: '-45% 0px -50%' });
+      const links = $$('#nv a'), so = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting && !window.__navLock) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)) }), { rootMargin: '-45% 0px -50%' });
       $$('section[id]').forEach(s => so.observe(s));
       links.forEach(a => a.onclick = () => $('#nv').classList.remove('open'));
       $('#mb').onclick = () => $('#nv').classList.toggle('open');
