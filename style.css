@@ -1465,3 +1465,400 @@ footer a {
       }
    }
 }
+
+/* ===== PHOTO FRAME: everything stays inside the frame ===== */
+.pw {
+   max-width: 440px;
+   isolation: isolate
+}
+
+.pw:before {
+   inset: 12px -12px -12px 12px;
+   z-index: -1
+}
+
+.ph {
+   overflow: hidden;
+   border-radius: 200px 200px 28px 28px;
+   clip-path: inset(0 round 200px 200px 28px 28px)
+}
+
+.ph img {
+   width: 100%;
+   height: 100%;
+   object-fit: cover;
+   object-position: center 12%
+}
+
+.chip {
+   animation: cf 5s ease-in-out infinite;
+   max-width: calc(100% - 24px);
+   white-space: nowrap
+}
+
+.chip.a {
+   left: 12px;
+   bottom: 5%
+}
+
+.chip.b {
+   right: 12px;
+   top: 6%;
+   animation-delay: -2.5s
+}
+
+@keyframes cf {
+   50% {
+      transform: translateY(-6px)
+   }
+}
+
+@media(max-width:600px) {
+   .chip {
+      font-size: 12px;
+      padding: 8px 12px
+   }
+
+   .chip.a {
+      left: 8px
+   }
+
+   .chip.b {
+      right: 8px
+   }
+}
+
+/* ===== SAME BACKGROUND FOR ALL SECTIONS ===== */
+main section {
+   background: transparent !important
+}
+
+.mq {
+   background: transparent
+}
+
+/* ===== FULL-PAGE GRID + GLOW (behind every section) ===== */
+body::before,
+body::after {
+   content: "";
+   position: fixed;
+   pointer-events: none;
+   z-index: -2
+}
+
+body::before {
+   inset: 0;
+   background-image: linear-gradient(color-mix(in srgb, var(--ac) 9%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--ac) 9%, transparent) 1px, transparent 1px);
+   background-size: 56px 56px;
+   -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 85%);
+   mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 25%, transparent 85%);
+   animation: pgm 26s linear infinite
+}
+
+@keyframes pgm {
+   to {
+      background-position: 56px 56px
+   }
+}
+
+body::after {
+   inset: -20%;
+   background:
+      radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--tx) 22%, transparent), transparent 38%),
+      radial-gradient(circle at 88% 78%, color-mix(in srgb, var(--ac) 16%, transparent), transparent 38%),
+      radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--lv) 10%, transparent), transparent 34%);
+   animation: pgd 18s ease-in-out infinite alternate
+}
+
+@keyframes pgd {
+   to {
+      transform: translate(4%, 3%) scale(1.08)
+   }
+}
+
+.hgrid {
+   display: none
+}
+
+[data-theme=light] body::before {
+   opacity: .5
+}
+
+[data-theme=light] body::after {
+   opacity: .55
+}
+
+/* ===== HERO UPGRADE: fixes + 2035 effects ===== */
+.hero {
+   padding-bottom: 96px
+}
+
+.hero:not(.typing) .caret {
+   display: none
+}
+
+.hero .cta {
+   gap: 8px;
+   margin: 24px 0 20px
+}
+
+.hero .cta .bt {
+   padding: 10px 16px;
+   font-size: 13.5px;
+   min-height: 42px;
+   white-space: nowrap
+}
+
+/* availability badge */
+.hrow {
+   display: flex;
+   flex-wrap: wrap;
+   gap: 10px;
+   align-items: center;
+   margin-bottom: 20px
+}
+
+.hrow .hi {
+   margin-bottom: 0
+}
+
+.av {
+   display: inline-flex;
+   align-items: center;
+   gap: 8px;
+   padding: 6px 14px;
+   border-radius: 99px;
+   font-size: 13px;
+   color: #7ee787;
+   background: color-mix(in srgb, #2ea043 14%, transparent);
+   border: 1px solid color-mix(in srgb, #2ea043 45%, transparent)
+}
+
+.av i {
+   width: 8px;
+   height: 8px;
+   border-radius: 50%;
+   background: #3fb950;
+   animation: avp 2s infinite
+}
+
+@keyframes avp {
+   0% {
+      box-shadow: 0 0 0 0 rgba(63, 185, 80, .7)
+   }
+
+   70%,
+   100% {
+      box-shadow: 0 0 0 9px rgba(63, 185, 80, 0)
+   }
+}
+
+[data-theme=light] .av {
+   color: #1a7f37
+}
+
+/* stats + social row */
+.hbot {
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   gap: 18px 28px;
+   flex-wrap: wrap
+}
+
+.hsoc {
+   display: flex;
+   gap: 10px
+}
+
+.hsoc a {
+   width: 42px;
+   height: 42px;
+   display: grid;
+   place-items: center;
+   border-radius: 50%;
+   color: var(--wh);
+   background: color-mix(in srgb, var(--wh) 6%, transparent);
+   border: 1px solid color-mix(in srgb, var(--wh) 16%, transparent);
+   transition: .25s
+}
+
+.hsoc a:hover {
+   color: var(--acx);
+   background: var(--ac);
+   border-color: var(--ac);
+   box-shadow: 0 8px 24px -6px color-mix(in srgb, var(--ac) 60%, transparent)
+}
+
+.hsoc svg {
+   width: 19px;
+   height: 19px;
+   fill: currentColor
+}
+
+/* photo: 3D tilt + glowing orbit ring with tech icons */
+.ph {
+   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+   transition: transform .2s ease-out;
+   will-change: transform
+}
+
+.orb {
+   position: absolute;
+   inset: 0;
+   pointer-events: none;
+   z-index: -1
+}
+
+.orb::before {
+   content: "";
+   position: absolute;
+   inset: -6% -12%;
+   border-radius: 50%;
+   border: 1px dashed color-mix(in srgb, var(--lv) 55%, transparent);
+   box-shadow: 0 0 44px color-mix(in srgb, var(--ac) 16%, transparent), inset 0 0 44px color-mix(in srgb, var(--tx) 10%, transparent)
+}
+
+.orb span {
+   position: absolute;
+   left: 0;
+   top: 0;
+   width: 42px;
+   height: 42px;
+   display: grid;
+   place-items: center;
+   border-radius: 50%;
+   font: 700 13px var(--f);
+   color: var(--ac);
+   background: color-mix(in srgb, var(--card) 70%, transparent);
+   -webkit-backdrop-filter: blur(8px);
+   backdrop-filter: blur(8px);
+   border: 1px solid var(--lv);
+   box-shadow: 0 0 18px color-mix(in srgb, var(--ac) 35%, transparent);
+   offset-path: ellipse(62% 56% at 50% 50%);
+   offset-rotate: 0deg;
+   animation: orbit 32s linear infinite
+}
+
+.orb .o2 {
+   animation-delay: -10.67s
+}
+
+.orb .o3 {
+   animation-delay: -21.33s
+}
+
+@keyframes orbit {
+   to {
+      offset-distance: 100%
+   }
+}
+
+/* scroll-down mouse */
+.scrl {
+   position: absolute;
+   left: 50%;
+   bottom: 24px;
+   translate: -50% 0;
+   z-index: 2;
+   width: 26px;
+   height: 42px;
+   display: flex;
+   justify-content: center;
+   padding-top: 7px;
+   border: 2px solid color-mix(in srgb, var(--wh) 45%, transparent);
+   border-radius: 99px;
+   transition: border-color .2s
+}
+
+.scrl:hover {
+   border-color: var(--ac)
+}
+
+.scrl i {
+   width: 4px;
+   height: 8px;
+   border-radius: 99px;
+   background: var(--ac);
+   box-shadow: 0 0 8px var(--ac);
+   animation: wheel 1.8s ease-in-out infinite
+}
+
+@keyframes wheel {
+   0% {
+      transform: translateY(0);
+      opacity: 1
+   }
+
+   70% {
+      transform: translateY(14px);
+      opacity: 0
+   }
+
+   100% {
+      transform: translateY(14px);
+      opacity: 0
+   }
+}
+
+@media(max-height:720px), (max-width:900px) {
+   .scrl {
+      display: none
+   }
+}
+
+@media(max-width:600px) {
+   .orb span {
+      width: 34px;
+      height: 34px;
+      font-size: 11px
+   }
+
+   .hero .cta .bt {
+      padding: 9px 13px;
+      font-size: 13px
+   }
+}
+
+/* cursor glow */
+#cg {
+   position: fixed;
+   left: -210px;
+   top: -210px;
+   width: 420px;
+   height: 420px;
+   border-radius: 50%;
+   pointer-events: none;
+   z-index: -1;
+   opacity: 0;
+   transition: opacity .4s;
+   background: radial-gradient(circle, color-mix(in srgb, var(--ac) 15%, transparent), transparent 65%)
+}
+
+/* project cards: 3D tilt + glow border */
+.pc {
+   position: relative;
+   overflow: hidden
+}
+
+.pc::after {
+   content: "";
+   position: absolute;
+   inset: 0;
+   border-radius: inherit;
+   pointer-events: none;
+   opacity: 0;
+   transition: opacity .3s;
+   background: radial-gradient(300px circle at var(--mx, 50%) var(--my, 50%), color-mix(in srgb, var(--ac) 18%, transparent), transparent 60%)
+}
+
+.pc.rv.in.tilting {
+   transform: perspective(900px) translateY(-6px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+   transition: transform .15s ease-out, border-color .3s, box-shadow .3s;
+   border-color: var(--ac);
+   box-shadow: 0 0 0 1px color-mix(in srgb, var(--ac) 60%, transparent), 0 24px 60px -24px color-mix(in srgb, var(--ac) 55%, transparent)
+}
+
+.pc.tilting::after {
+   opacity: 1
+}
