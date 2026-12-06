@@ -1,40 +1,42 @@
-/* ===== COLOUR THEME =====
-   Background : Black    #0b0b0f
-   Headings   : Orange   #FF7A00
-   Accent     : Yellow   #FFD60A (buttons, highlights)
-   Text/Lines : White
-   Badges/Hover: Blue    #2F80FF
-   Secondary  : Lavender #B9A7FF (labels, borders, numbers)
+/* ===== COLOUR THEME: Black + Green + Red =====
+   Background : Black      #000000
+   Headings   : White      #FFFFFF
+   Main text  : Soft white #EDEDED
+   Small text : Light grey #9AA3A0
+   Accent     : Neon green #00FF88 (buttons, active nav, highlights)
+   Hover/pop  : Neon red   #FF2A4D
 */
 :root {
-   --bg: #0b0b0f;
-   --bg2: #12121a;
-   --card: #171720;
-   --tx: #FF7A00;
-   --mu: #e6e8ee;
-   --wh: #fff;
-   --ac: #FFD60A;
-   --acx: #0b0b0f;
-   --bl: #2F80FF;
-   --lv: #B9A7FF;
-   --ln: #2b2b38;
+   --bg: #000000;
+   --bg2: #070b08;
+   --card: #0c120e;
+   --tx: #FFFFFF;
+   --mu: #EDEDED;
+   --mt: #9AA3A0;
+   --wh: #FFFFFF;
+   --ac: #00FF88;
+   --acx: #000000;
+   --bl: #FF2A4D;
+   --lv: #9AA3A0;
+   --ln: #1c2a20;
    --r: 20px;
    --f: 'Space Grotesk', 'Inter', system-ui, sans-serif;
    --b: 'Inter', system-ui, sans-serif
 }
 
 [data-theme=light] {
-   --bg: #fff;
-   --bg2: #f3f5fa;
-   --card: #fff;
-   --tx: #E56A00;
-   --mu: #2a303b;
-   --wh: #101418;
-   --ac: #F2B800;
-   --acx: #000;
-   --bl: #1f6feb;
-   --lv: #7c5cff;
-   --ln: #dde2ec
+   --bg: #f4f8f5;
+   --bg2: #e9f1ec;
+   --card: #ffffff;
+   --tx: #0a0f0c;
+   --mu: #26302a;
+   --mt: #5b6b61;
+   --wh: #0a0f0c;
+   --ac: #00a859;
+   --acx: #000000;
+   --bl: #d61f3f;
+   --lv: #5b6b61;
+   --ln: #cfdcd3
 }
 
 * {
@@ -103,9 +105,10 @@ section {
 }
 
 .mu {
-   color: var(--mu)
+   color: var(--mt)
 }
 
+/* ===== HEADER / NAV ===== */
 #hd {
    position: fixed;
    top: 0;
@@ -185,6 +188,7 @@ section {
    display: none
 }
 
+/* ===== BUTTONS ===== */
 .bt {
    display: inline-flex;
    align-items: center;
@@ -243,6 +247,7 @@ section {
    color: var(--bl)
 }
 
+/* ===== HERO ===== */
 .hero {
    min-height: 100vh;
    display: flex;
@@ -263,7 +268,7 @@ section {
    width: 480px;
    height: 480px;
    border-radius: 50%;
-   background: linear-gradient(135deg, var(--tx), var(--lv));
+   background: linear-gradient(135deg, var(--ac), var(--bl));
    opacity: .16;
    filter: blur(90px);
    right: -120px;
@@ -344,11 +349,11 @@ section {
 .stats b {
    display: block;
    font: 700 34px var(--f);
-   color: var(--tx)
+   color: var(--ac)
 }
 
 .stats span {
-   color: var(--mu);
+   color: var(--mt);
    font-size: 14px
 }
 
@@ -420,6 +425,7 @@ section {
    animation-delay: -3s
 }
 
+/* ===== MARQUEE ===== */
 .mq {
    overflow: hidden;
    border-block: 1px solid var(--ln);
@@ -442,7 +448,7 @@ section {
 }
 
 .mq div span:nth-child(3n) {
-   color: var(--lv)
+   color: var(--bl)
 }
 
 @keyframes mq {
@@ -451,6 +457,7 @@ section {
    }
 }
 
+/* ===== CARDS / GRIDS ===== */
 .card {
    background: var(--card);
    border: 1px solid var(--ln);
@@ -505,7 +512,7 @@ section {
 }
 
 .kv span {
-   color: var(--lv)
+   color: var(--mt)
 }
 
 h3 {
@@ -518,7 +525,7 @@ h4 {
    font: 600 13px var(--f);
    letter-spacing: 2px;
    text-transform: uppercase;
-   color: var(--lv);
+   color: var(--ac);
    margin: 44px 0 18px
 }
 
@@ -585,7 +592,7 @@ h4 {
 
 .num {
    font: 700 14px var(--f);
-   color: var(--lv)
+   color: var(--bl)
 }
 
 .pc p {
@@ -602,7 +609,7 @@ h4 {
 }
 
 .tl {
-   border-left: 2px solid var(--lv);
+   border-left: 2px solid var(--ac);
    padding-left: 28px;
    max-width: 820px
 }
@@ -612,6 +619,7 @@ h4 {
    margin: 8px 0 8px 18px
 }
 
+/* ===== CONTACT ===== */
 .cf {
    display: grid;
    grid-template-columns: 1fr 1fr;
@@ -633,7 +641,7 @@ h4 {
 .cf a.r span {
    display: block;
    font-size: 13px;
-   color: var(--tx)
+   color: var(--ac)
 }
 
 form.fm {
@@ -660,7 +668,7 @@ form.fm {
 .a-box input:focus,
 .a-in input:focus,
 .a-in textarea:focus {
-   border-color: var(--lv)
+   border-color: var(--ac)
 }
 
 .fm .row2 {
@@ -687,7 +695,7 @@ form.fm {
 
 .wa p {
    font-size: 14px;
-   color: var(--mu)
+   color: var(--mt)
 }
 
 .soc {
@@ -739,7 +747,7 @@ footer {
    border-top: 1px solid var(--ln);
    padding: 44px 0;
    text-align: center;
-   color: var(--mu);
+   color: var(--mt);
    font-size: 14px
 }
 
@@ -750,7 +758,7 @@ footer b {
 }
 
 footer a {
-   color: var(--bl)
+   color: var(--ac)
 }
 
 .rv {
@@ -881,7 +889,7 @@ footer a {
 .a-in {
    display: block;
    font-size: 13px;
-   color: var(--mu);
+   color: var(--mt);
    margin-bottom: 14px
 }
 
@@ -1021,7 +1029,7 @@ footer a {
    cursor: pointer
 }
 
-@media(max-width:900px) {
+@media (max-width: 900px) {
    #mb {
       display: block
    }
@@ -1087,7 +1095,7 @@ footer a {
    }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
    .fm .row2 {
       grid-template-columns: 1fr
    }
@@ -1101,7 +1109,7 @@ footer a {
    }
 }
 
-@media(prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
    * {
       animation: none !important;
       transition: none !important
@@ -1113,14 +1121,13 @@ footer a {
    }
 }
 
-/* ===== FUTURISTIC HERO (append at the very bottom of style.css) ===== */
+/* ===== FUTURISTIC HERO ===== */
 @property --ang {
    syntax: "<angle>";
    initial-value: 0deg;
    inherits: false
 }
 
-/* background layers: glow, moving grid, particles */
 .hero .blob {
    opacity: .32
 }
@@ -1131,7 +1138,7 @@ footer a {
    width: 42vmax;
    height: 42vmax;
    border-radius: 50%;
-   background: var(--tx);
+   background: var(--bl);
    opacity: .2;
    filter: blur(110px);
    left: -14vmax;
@@ -1172,7 +1179,6 @@ footer a {
    z-index: 1
 }
 
-/* glassmorphism card with animated conic border + mouse spotlight */
 .hero .gl {
    position: relative;
    padding: clamp(24px, 4vw, 44px);
@@ -1197,7 +1203,7 @@ footer a {
    border-radius: inherit;
    padding: 1.5px;
    pointer-events: none;
-   background: conic-gradient(from var(--ang), transparent 0 55%, var(--tx), var(--ac), transparent 95%);
+   background: conic-gradient(from var(--ang), transparent 0 55%, var(--bl), var(--ac), transparent 95%);
    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
    -webkit-mask-composite: xor;
    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
@@ -1225,7 +1231,6 @@ footer a {
    box-shadow: 0 30px 70px -30px rgba(30, 40, 80, .25), inset 0 1px 0 #fff
 }
 
-/* typing headline (ghost text reserves the space so the layout never jumps) */
 .hero .gl h1 {
    position: relative;
    font-size: clamp(38px, 5.6vw, 68px);
@@ -1245,13 +1250,13 @@ footer a {
 }
 
 .hero h1 em {
-   background: linear-gradient(100deg, var(--tx), var(--ac), var(--tx));
+   background: linear-gradient(100deg, var(--ac), var(--bl), var(--ac));
    background-size: 200% 100%;
    -webkit-background-clip: text;
    background-clip: text;
    color: transparent;
    animation: sh 5s linear infinite;
-   filter: drop-shadow(0 0 22px color-mix(in srgb, var(--tx) 45%, transparent))
+   filter: drop-shadow(0 0 22px color-mix(in srgb, var(--ac) 40%, transparent))
 }
 
 @keyframes sh {
@@ -1277,7 +1282,6 @@ footer a {
    }
 }
 
-/* tagline chips */
 .tagl {
    display: flex;
    flex-wrap: wrap;
@@ -1305,8 +1309,8 @@ footer a {
 }
 
 .tagl li:hover {
-   border-color: var(--ac);
-   box-shadow: 0 0 22px color-mix(in srgb, var(--ac) 40%, transparent)
+   border-color: var(--bl);
+   box-shadow: 0 0 22px color-mix(in srgb, var(--bl) 45%, transparent)
 }
 
 .hero.typing .tagl li {
@@ -1346,12 +1350,11 @@ footer a {
    height: 2px;
    transform-origin: left;
    transform: scaleX(var(--p, 0));
-   background: linear-gradient(90deg, var(--tx), var(--ac));
+   background: linear-gradient(90deg, var(--ac), var(--bl));
    box-shadow: 0 0 12px var(--ac);
    pointer-events: none
 }
 
-/* logo */
 .logo {
    transition: transform .3s, text-shadow .3s, filter .3s
 }
@@ -1373,7 +1376,6 @@ footer a {
    }
 }
 
-/* links + sliding glow pill */
 #nv a {
    position: relative;
    z-index: 1
@@ -1403,14 +1405,13 @@ footer a {
    background: transparent
 }
 
-@media(min-width:901px) {
+@media (min-width: 901px) {
    #nv {
       position: relative;
       align-items: center
    }
 }
 
-/* theme + menu buttons */
 #th,
 #mb {
    transition: transform .3s, border-color .2s, box-shadow .3s, color .2s
@@ -1418,7 +1419,7 @@ footer a {
 
 #th:hover,
 #mb:hover {
-   box-shadow: 0 0 18px color-mix(in srgb, var(--ac) 45%, transparent)
+   box-shadow: 0 0 18px color-mix(in srgb, var(--bl) 50%, transparent)
 }
 
 #th.spin {
@@ -1437,8 +1438,7 @@ footer a {
    color: var(--ac)
 }
 
-/* mobile menu: glass panel + staggered links */
-@media(max-width:900px) {
+@media (max-width: 900px) {
    #ind {
       display: none
    }
@@ -1455,7 +1455,7 @@ footer a {
 
    #nv.open a {
       animation: ni .45s cubic-bezier(.2, .8, .2, 1) backwards;
-      animation-delay: calc(var(--i, 0)*45ms)
+      animation-delay: calc(var(--i, 0) * 45ms)
    }
 
    @keyframes ni {
@@ -1466,7 +1466,7 @@ footer a {
    }
 }
 
-/* ===== PHOTO FRAME: everything stays inside the frame ===== */
+/* ===== PHOTO FRAME ===== */
 .pw {
    max-width: 440px;
    isolation: isolate
@@ -1513,7 +1513,7 @@ footer a {
    }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
    .chip {
       font-size: 12px;
       padding: 8px 12px
@@ -1537,7 +1537,7 @@ main section {
    background: transparent
 }
 
-/* ===== FULL-PAGE GRID + GLOW (behind every section) ===== */
+/* ===== FULL-PAGE GRID + GLOW ===== */
 body::before,
 body::after {
    content: "";
@@ -1563,10 +1563,7 @@ body::before {
 
 body::after {
    inset: -20%;
-   background:
-      radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--tx) 22%, transparent), transparent 38%),
-      radial-gradient(circle at 88% 78%, color-mix(in srgb, var(--ac) 16%, transparent), transparent 38%),
-      radial-gradient(circle at 70% 20%, color-mix(in srgb, var(--lv) 10%, transparent), transparent 34%);
+   background: radial-gradient(circle at 12% 18%, color-mix(in srgb, var(--bl) 18%, transparent), transparent 38%), radial-gradient(circle at 88% 78%, color-mix(in srgb, var(--ac) 15%, transparent), transparent 38%);
    animation: pgd 18s ease-in-out infinite alternate
 }
 
@@ -1588,7 +1585,7 @@ body::after {
    opacity: .55
 }
 
-/* ===== HERO UPGRADE: fixes + 2035 effects ===== */
+/* ===== HERO UPGRADE ===== */
 .hero {
    padding-bottom: 96px
 }
@@ -1609,7 +1606,6 @@ body::after {
    white-space: nowrap
 }
 
-/* availability badge */
 .hrow {
    display: flex;
    flex-wrap: wrap;
@@ -1657,7 +1653,6 @@ body::after {
    color: #1a7f37
 }
 
-/* stats + social row */
 .hbot {
    display: flex;
    justify-content: space-between;
@@ -1696,7 +1691,6 @@ body::after {
    fill: currentColor
 }
 
-/* photo: 3D tilt + glowing orbit ring with tech icons */
 .ph {
    transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
    transition: transform .2s ease-out;
@@ -1716,7 +1710,7 @@ body::after {
    inset: -6% -12%;
    border-radius: 50%;
    border: 1px dashed color-mix(in srgb, var(--lv) 55%, transparent);
-   box-shadow: 0 0 44px color-mix(in srgb, var(--ac) 16%, transparent), inset 0 0 44px color-mix(in srgb, var(--tx) 10%, transparent)
+   box-shadow: 0 0 44px color-mix(in srgb, var(--ac) 16%, transparent), inset 0 0 44px color-mix(in srgb, var(--bl) 10%, transparent)
 }
 
 .orb span {
@@ -1754,7 +1748,6 @@ body::after {
    }
 }
 
-/* scroll-down mouse */
 .scrl {
    position: absolute;
    left: 50%;
@@ -1801,13 +1794,14 @@ body::after {
    }
 }
 
-@media(max-height:720px), (max-width:900px) {
+@media (max-height: 720px),
+(max-width: 900px) {
    .scrl {
       display: none
    }
 }
 
-@media(max-width:600px) {
+@media (max-width: 600px) {
    .orb span {
       width: 34px;
       height: 34px;
@@ -1820,7 +1814,7 @@ body::after {
    }
 }
 
-/* cursor glow */
+/* ===== CURSOR GLOW + PROJECT CARD TILT ===== */
 #cg {
    position: fixed;
    left: -210px;
@@ -1835,7 +1829,6 @@ body::after {
    background: radial-gradient(circle, color-mix(in srgb, var(--ac) 15%, transparent), transparent 65%)
 }
 
-/* project cards: 3D tilt + glow border */
 .pc {
    position: relative;
    overflow: hidden
